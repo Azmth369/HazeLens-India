@@ -54,7 +54,7 @@ def estimate(e: Environment, p: AerosolProfile):
     if terms is not None and not all(math.isfinite(v) for v in terms.values()):
         raise ValueError("Particulate extinction calculation overflowed.")
     return {
-        "model_version": "0.3.0",
+        "model_version": "0.4.0",
         "mode": mode,
         "extinction_km_inv": beta,
         "meteorological_optical_range_km": MOR_K / beta,

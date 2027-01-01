@@ -11,6 +11,7 @@ from .calibration import calibrate
 from .scene import DepthCalibration, calibrate_depth
 from .depth_model import predict_depth_local
 from .image_validation import PairMetadata, compare_pair
+from .dataset import Manifest, audit
 
 def main():
     parser = argparse.ArgumentParser(description="Somayaji research-stage tools")
@@ -38,10 +39,15 @@ def main():
     pair = subs.add_parser("compare-pair")
     for key in ("metadata","reference","simulation","observed","mask"):
         pair.add_argument(key,type=Path)
+    ds = subs.add_parser('audit-dataset')
+    ds.add_argument('manifest',type=Path)
+    ds.add_argument('root',type=Path)
     args = parser.parse_args()
     try:
         if args.command == "estimate":
             print(json.dumps(estimate_tool(EstimateRequest.model_validate_json(args.request.read_text())), indent=2))
+        elif args.command == "audit-dataset":
+            print(json.dumps(audit(Manifest.model_validate_json(args.manifest.read_text()),args.root),indent=2))
         elif args.command == "snapshot":
             print(json.dumps(from_open_meteo(json.loads(args.air.read_text()),json.loads(args.weather.read_text()),args.timestamp,args.latitude,args.longitude),indent=2))
         elif args.command == "calibrate":

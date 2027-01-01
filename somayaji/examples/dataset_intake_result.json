@@ -1,0 +1,14 @@
+{
+  "dataset_id": "indian-pilot-pending",
+  "kind": "observed",
+  "accepted_ids": [],
+  "rejected": [],
+  "count": 0,
+  "ready_for_empirical_evaluation": false,
+  "public_redistribution_allowed": false,
+  "warnings": [
+    "Permission and comparison attestations are not independently verified.",
+    "Image/depth masks need separate geometry validation.",
+    "Readiness is intake only, not scientific validation."
+  ]
+}
