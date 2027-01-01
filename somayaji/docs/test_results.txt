@@ -1,5 +1,14 @@
 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
+test_camera_gate (test_dataset.Dataset.test_camera_gate) ... ok
+test_empty_not_ready (test_dataset.Dataset.test_empty_not_ready) ... ok
+test_fixture_audits (test_dataset.Dataset.test_fixture_audits) ... ok
+test_hash_mismatch (test_dataset.Dataset.test_hash_mismatch) ... ok
+test_path_escape (test_dataset.Dataset.test_path_escape) ... ok
+test_permission_gate (test_dataset.Dataset.test_permission_gate) ... ok
+test_split_leakage (test_dataset.Dataset.test_split_leakage) ... ok
+test_synthetic_not_observed (test_dataset.Dataset.test_synthetic_not_observed) ... ok
+test_timestamp_gate (test_dataset.Dataset.test_timestamp_gate) ... ok
 test_collinear_conditions_rejected (test_environmental_intelligence.CalibrationTests.test_collinear_conditions_rejected) ... ok
 test_date_leakage (test_environmental_intelligence.CalibrationTests.test_date_leakage) ... ok
 test_duplicate_rejected (test_environmental_intelligence.CalibrationTests.test_duplicate_rejected) ... ok
@@ -18,6 +27,18 @@ test_modeled_not_observed (test_environmental_intelligence.ProviderTests.test_mo
 test_non_hour_timestamp (test_environmental_intelligence.ProviderTests.test_non_hour_timestamp) ... ok
 test_remote_grid (test_environmental_intelligence.ProviderTests.test_remote_grid) ... ok
 test_wrong_units (test_environmental_intelligence.ProviderTests.test_wrong_units) ... ok
+test_api (test_layered.Layered.test_api) ... ok
+test_bad_depth (test_layered.Layered.test_bad_depth) ... ok
+test_gray_matches_baseline (test_layered.Layered.test_gray_matches_baseline) ... ok
+test_insufficient_coverage (test_layered.Layered.test_insufficient_coverage) ... ok
+test_layer_subdivision_invariance (test_layered.Layered.test_layer_subdivision_invariance) ... ok
+test_no_clear_reference (test_layered.Layered.test_no_clear_reference) ... ok
+test_no_depth_no_change (test_layered.Layered.test_no_depth_no_change) ... ok
+test_order_invalid (test_layered.Layered.test_order_invalid) ... ok
+test_ordering_with_different_sources (test_layered.Layered.test_ordering_with_different_sources) ... ok
+test_spectral_pm (test_layered.Layered.test_spectral_pm) ... ok
+test_unbounded_only_last (test_layered.Layered.test_unbounded_only_last) ... ok
+test_visibility_is_gray_no_double_count (test_layered.Layered.test_visibility_is_gray_no_double_count) ... ok
 test_exact_simulation (test_scene_validation.Comparison.test_exact_simulation) ... ok
 test_mask_excludes_changed_object (test_scene_validation.Comparison.test_mask_excludes_changed_object) ... ok
 test_reject_invalid_mask (test_scene_validation.Comparison.test_reject_invalid_mask) ... ok
@@ -62,8 +83,16 @@ test_end_to_end_reproducible (test_somayaji.RenderTests.test_end_to_end_reproduc
 test_identity (test_somayaji.RenderTests.test_identity) ... ok
 test_linear_light (test_somayaji.RenderTests.test_linear_light) ... ok
 test_shape_invalid (test_somayaji.RenderTests.test_shape_invalid) ... ok
+test_calibration_count (test_uncertainty.Uncertainty.test_calibration_count) ... ok
+test_feature_extrapolation (test_uncertainty.Uncertainty.test_feature_extrapolation) ... ok
+test_fit_date_leak (test_uncertainty.Uncertainty.test_fit_date_leak) ... ok
+test_holdout_episode_leak (test_uncertainty.Uncertainty.test_holdout_episode_leak) ... ok
+test_holdout_no_fit_or_radius_leak (test_uncertainty.Uncertainty.test_holdout_no_fit_or_radius_leak) ... ok
+test_interval_order (test_uncertainty.Uncertainty.test_interval_order) ... ok
+test_synthetic_not_promoted (test_uncertainty.Uncertainty.test_synthetic_not_promoted) ... ok
+test_unknown_calibration_id (test_uncertainty.Uncertainty.test_unknown_calibration_id) ... ok
 
 ----------------------------------------------------------------------
-Ran 62 tests in 0.169s
+Ran 91 tests in 0.242s
 
 OK

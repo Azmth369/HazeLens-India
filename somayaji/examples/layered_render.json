@@ -1,0 +1,24 @@
+{
+  "reference_clear_attested": true,
+  "reference_source": "Hypothetical clear reference; replace with real reference provenance",
+  "depth_source": "Hypothetical metric path; replace with calibrated depth provenance",
+  "layers": [
+    {
+      "name": "near road haze (hypothetical)",
+      "end_distance_m": 200,
+      "environment": {"data_kind":"hypothetical","pm25_ug_m3":80,"pm10_ug_m3":180,"relative_humidity_pct":60},
+      "aerosol_angstrom_exponent": 0.8,
+      "exponent_source": "Illustrative assumption, not a measured exponent",
+      "effective_airlight_srgb": [0.80,0.77,0.70],
+      "airlight_source": "Illustrative assumption, not measured radiance"
+    },
+    {
+      "name": "distant humid haze (hypothetical)",
+      "environment": {"data_kind":"hypothetical","pm25_ug_m3":150,"pm10_ug_m3":240,"relative_humidity_pct":85},
+      "aerosol_angstrom_exponent": 1.4,
+      "exponent_source": "Illustrative assumption, not a measured exponent",
+      "effective_airlight_srgb": [0.82,0.84,0.85],
+      "airlight_source": "Illustrative assumption, not measured radiance"
+    }
+  ]
+}

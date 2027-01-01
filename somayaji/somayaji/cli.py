@@ -3,7 +3,8 @@ import json
 import numpy as np
 from PIL import Image
 from pathlib import Path
-from .agent import estimate_tool, render_tool
+from .agent import estimate_tool, render_tool, layered_tool
+from .layered import LayeredRequest
 from .models import EstimateRequest, RenderRequest
 from .providers import from_open_meteo
 from .observations import Observation
@@ -46,6 +47,9 @@ def main():
     unc = subs.add_parser('evaluate-calibration')
     unc.add_argument('observations',type=Path)
     unc.add_argument('plan',type=Path)
+    lay = subs.add_parser('render-layered')
+    for name in ('request','photo','depth','output','report'):
+        lay.add_argument(name,type=Path)
     args = parser.parse_args()
     try:
         if args.command == "estimate":
@@ -55,6 +59,10 @@ def main():
         elif args.command == "evaluate-calibration":
             rows=[Observation.model_validate(r) for r in json.loads(args.observations.read_text())]
             print(json.dumps(calibrated_evaluation(rows,CalibrationPlan.model_validate_json(args.plan.read_text())),indent=2))
+        elif args.command == "render-layered":
+            im,rep=layered_tool(LayeredRequest.model_validate_json(args.request.read_text()),args.photo.read_bytes(),args.depth.read_bytes())
+            args.output.write_bytes(im)
+            args.report.write_text(json.dumps(rep,indent=2)+"\n")
         elif args.command == "snapshot":
             print(json.dumps(from_open_meteo(json.loads(args.air.read_text()),json.loads(args.weather.read_text()),args.timestamp,args.latitude,args.longitude),indent=2))
         elif args.command == "calibrate":

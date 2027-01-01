@@ -1,5 +1,5 @@
 # Somayaji — atmospheric visual simulation agent
-**HazeLens India · v0.5.0 research prototype · 2027-01-01**
+**HazeLens India · v0.6.0 research prototype · 2027-01-01**
 
 Somayaji is the independently testable backend component of HazeLens India. This
 checkpoint contains a deterministic scientific tool core plus offline environmental
@@ -137,3 +137,15 @@ Fit, interval calibration and held-out evaluation are episode/date-disjoint.
 The synthetic fixture tests the algorithm; a finite uncertainty range needs
 enough calibration episodes. An observed-data optical gate requires explicit
 thresholds and cannot be passed using synthetic data. See docs/empirical_calibration.md.
+
+## v0.6: layered spectral rendering
+```sh
+python -m somayaji.cli render-layered examples/layered_render.json clear.png depth.npy output.png report.json
+```
+Optional advanced renderer models multiple line-of-sight layers with sourced or
+explicitly hypothetical spectral extinction and airlight. Inputs must cover all
+optical path depths. Requires a documented approximately clear reference; no
+automatic depth or real weather inference. POST /v1/render-layered is available
+on the local research API. See docs/layered_rendering.md and release test files.
+No matched Indian dataset or empirical calibration exists yet; v0.4 and v0.5
+implement intake/evaluation tools, not acquired reference observations.
