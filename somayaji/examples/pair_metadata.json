@@ -1,0 +1,10 @@
+{
+  "scene_id": "example-only",
+  "reference_source": "Replace with permitted clear reference source and camera metadata",
+  "target_source": "Replace with permitted matched target image source",
+  "alignment_verified": false,
+  "exposure_and_lighting_comparable": false,
+  "usage_permission_verified": false,
+  "dataset_kind": "synthetic",
+  "notes": "Illustrative template; intentionally fails until genuine checks are performed."
+}

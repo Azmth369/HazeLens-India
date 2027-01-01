@@ -1,5 +1,5 @@
 # Somayaji — atmospheric visual simulation agent
-**HazeLens India · v0.2.0 research prototype · 2027-01-01**
+**HazeLens India · v0.3.0 research prototype · 2027-01-01**
 
 Somayaji is the independently testable backend component of HazeLens India. This
 checkpoint contains a deterministic scientific tool core plus offline environmental
@@ -98,3 +98,25 @@ MAE and bias against separate held-out measured visibility plus a baseline.
 Synthetic fitting proves numerical recovery only, not real-scene accuracy.
 
 See docs/environmental_intelligence.md for source strategy and constraints.
+
+## v0.3: scene depth calibration and matched-photo evaluation
+
+```sh
+# Optional dependencies and a vetted, locally obtained compatible safetensors model:
+python -m pip install -e '.[depth,test]'
+python -m somayaji.cli depth-predict photo.png local_model_dir raw.npy
+python -m somayaji.cli depth-calibrate examples/depth_calibration.json raw.npy depth.npy depth_report.json
+python -m somayaji.cli compare-pair examples/pair_metadata.json clear.png predicted.png observed.png mask.npy
+```
+
+Replace the placeholder example landmark coordinates/distances and metadata with
+real readings. Optionally provide a documented sky distance and --sky-mask with
+a boolean .npy array. Calibrate depth convention and geometry before rendering;
+do not use inverse depth as metric path length. Use verified sRGB image pairs,
+matched exposure and viewpoint, and a boolean .npy evaluation region.
+
+The local AI adapter has not executed a pretrained model in this environment
+(Torch/Transformers and weights unavailable). Tests cover the calibration and
+evaluation logic and missing-model handling, using synthetic arrays. No actual
+real-world photographs or scientific calibration have been acquired. See
+docs/scene_intelligence.md for methodology, restrictions and pilot data sources.

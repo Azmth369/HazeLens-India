@@ -1,5 +1,5 @@
 {
-  "model_version": "0.2.0",
+  "model_version": "0.3.0",
   "mode": "uncalibrated_pm_proxy",
   "extinction_km_inv": 0.6843912277278846,
   "meteorological_optical_range_km": 4.377221904932277,

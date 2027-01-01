@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "somayaji"
-version = "0.2.0"
+version = "0.3.0"
 description = "HazeLens India atmospheric visual simulation research prototype"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.24", "Pillow>=10", "pydantic>=2.5", "fastapi>=0.110", "uvicorn>=0.25", "python-multipart>=0.0.9"]
@@ -14,3 +14,7 @@ somayaji = "somayaji.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["somayaji*"]
+
+[project.optional-dependencies]
+depth = ["torch>=2.4", "transformers>=4.49", "safetensors>=0.4"]
+test = ["httpx>=0.27"]

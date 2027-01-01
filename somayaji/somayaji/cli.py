@@ -1,11 +1,16 @@
 import argparse
 import json
+import numpy as np
+from PIL import Image
 from pathlib import Path
 from .agent import estimate_tool, render_tool
 from .models import EstimateRequest, RenderRequest
 from .providers import from_open_meteo
 from .observations import Observation
 from .calibration import calibrate
+from .scene import DepthCalibration, calibrate_depth
+from .depth_model import predict_depth_local
+from .image_validation import PairMetadata, compare_pair
 
 def main():
     parser = argparse.ArgumentParser(description="Somayaji research-stage tools")
@@ -23,6 +28,16 @@ def main():
     snap.add_argument("longitude", type=float)
     cal = subs.add_parser("calibrate")
     cal.add_argument("observations", type=Path)
+    dep = subs.add_parser("depth-predict")
+    for key in ("photo","model_dir","output"):
+        dep.add_argument(key,type=Path)
+    scene = subs.add_parser("depth-calibrate")
+    for key in ("config","raw_depth","output","report"):
+        scene.add_argument(key,type=Path)
+    scene.add_argument("--sky-mask",type=Path)
+    pair = subs.add_parser("compare-pair")
+    for key in ("metadata","reference","simulation","observed","mask"):
+        pair.add_argument(key,type=Path)
     args = parser.parse_args()
     try:
         if args.command == "estimate":
@@ -32,12 +47,29 @@ def main():
         elif args.command == "calibrate":
             rows = [Observation.model_validate(r) for r in json.loads(args.observations.read_text())]
             print(json.dumps(calibrate(rows),indent=2))
+        elif args.command == "depth-predict":
+            np.save(args.output,predict_depth_local(args.photo,args.model_dir))
+        elif args.command == "depth-calibrate":
+            config=DepthCalibration.model_validate_json(args.config.read_text())
+            raw=np.load(args.raw_depth,allow_pickle=False)
+            sky=np.load(args.sky_mask,allow_pickle=False) if args.sky_mask else None
+            depth,report=calibrate_depth(raw,config,sky)
+            np.save(args.output,depth)
+            args.report.write_text(json.dumps(report,indent=2)+"\n")
+        elif args.command == "compare-pair":
+            meta=PairMetadata.model_validate_json(args.metadata.read_text())
+            def load_rgb(path):
+                with Image.open(path) as image:
+                    if image.mode!="RGB": raise ValueError("Image must be RGB.")
+                    if image.getexif().get(274,1)!=1: raise ValueError("Normalize image orientation.")
+                    return np.array(image)
+            print(json.dumps(compare_pair(load_rgb(args.reference),load_rgb(args.simulation),load_rgb(args.observed),np.load(args.mask,allow_pickle=False),meta),indent=2))
         else:
             request = RenderRequest.model_validate_json(args.request.read_text())
             image, report = render_tool(request, args.photo.read_bytes(), args.depth.read_bytes())
             args.output.write_bytes(image)
             args.report.write_text(json.dumps(report, indent=2)+"\n")
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, RuntimeError) as exc:
         parser.exit(2, f"Somayaji: {exc}\n")
 
 if __name__ == "__main__":

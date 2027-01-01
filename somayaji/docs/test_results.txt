@@ -18,6 +18,24 @@ test_modeled_not_observed (test_environmental_intelligence.ProviderTests.test_mo
 test_non_hour_timestamp (test_environmental_intelligence.ProviderTests.test_non_hour_timestamp) ... ok
 test_remote_grid (test_environmental_intelligence.ProviderTests.test_remote_grid) ... ok
 test_wrong_units (test_environmental_intelligence.ProviderTests.test_wrong_units) ... ok
+test_exact_simulation (test_scene_validation.Comparison.test_exact_simulation) ... ok
+test_mask_excludes_changed_object (test_scene_validation.Comparison.test_mask_excludes_changed_object) ... ok
+test_reject_invalid_mask (test_scene_validation.Comparison.test_reject_invalid_mask) ... ok
+test_requires_alignment (test_scene_validation.Comparison.test_requires_alignment) ... ok
+test_requires_lighting (test_scene_validation.Comparison.test_requires_lighting) ... ok
+test_requires_permission (test_scene_validation.Comparison.test_requires_permission) ... ok
+test_axial_to_path (test_scene_validation.Scene.test_axial_to_path) ... ok
+test_bad_non_sky_depth (test_scene_validation.Scene.test_bad_non_sky_depth) ... ok
+test_explicit_sky (test_scene_validation.Scene.test_explicit_sky) ... ok
+test_fit_recovers_range (test_scene_validation.Scene.test_fit_recovers_range) ... ok
+test_holdout_not_used_for_scale (test_scene_validation.Scene.test_holdout_not_used_for_scale) ... ok
+test_missing_intrinsics (test_scene_validation.Scene.test_missing_intrinsics) ... ok
+test_missing_model_dir (test_scene_validation.Scene.test_missing_model_dir) ... ok
+test_missing_sky_mask (test_scene_validation.Scene.test_missing_sky_mask) ... ok
+test_optional_model_dependency (test_scene_validation.Scene.test_optional_model_dependency) ... ok
+test_outside_landmark (test_scene_validation.Scene.test_outside_landmark) ... ok
+test_overlapping_patches (test_scene_validation.Scene.test_overlapping_patches) ... ok
+test_sky_requires_source (test_scene_validation.Scene.test_sky_requires_source) ... ok
 test_contrast_convention (test_somayaji.OpticsTests.test_contrast_convention) ... ok
 test_fog_not_added_to_measured_visibility (test_somayaji.OpticsTests.test_fog_not_added_to_measured_visibility) ... ok
 test_fog_units (test_somayaji.OpticsTests.test_fog_units) ... ok
@@ -46,6 +64,6 @@ test_linear_light (test_somayaji.RenderTests.test_linear_light) ... ok
 test_shape_invalid (test_somayaji.RenderTests.test_shape_invalid) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 0.206s
+Ran 62 tests in 0.169s
 
 OK

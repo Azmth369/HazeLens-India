@@ -1,0 +1,10 @@
+{
+  "depth_kind": "relative_range",
+  "depth_source": "Synthetic example, replace with model identity and depth convention",
+  "patch_radius_px": 1,
+  "landmarks": [
+    {"name":"near landmark","x":10,"y":10,"distance_m":20,"distance_source":"Hypothetical; replace with measured straight-line distance","split":"fit"},
+    {"name":"far landmark","x":30,"y":10,"distance_m":100,"distance_source":"Hypothetical; replace with measured straight-line distance","split":"fit"},
+    {"name":"check landmark","x":50,"y":10,"distance_m":200,"distance_source":"Hypothetical; replace with independently measured distance","split":"check"}
+  ]
+}
