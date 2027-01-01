@@ -1,0 +1,72 @@
+{
+  "model_version": "0.2.0",
+  "mode": "uncalibrated_pm_proxy",
+  "extinction_km_inv": 0.46759415181858965,
+  "meteorological_optical_range_km": 6.40669320157843,
+  "contrast_2_percent_range_km": 8.366278727424879,
+  "pm_proxy_terms_km_inv": {
+    "molecular": 0.01,
+    "fine_scattering": 0.3695941518185897,
+    "fine_absorption": 0.04,
+    "coarse_extinction": 0.048,
+    "fog_extinction": 0.0
+  },
+  "sensitivity": {
+    "extinction_km_inv_low": 0.23879707590929483,
+    "extinction_km_inv_high": 0.9251883036371793,
+    "description": "Illustrative 0.5x\u20132x particulate-extinction sensitivity, not a confidence interval."
+  },
+  "profile": {
+    "fine_scattering_m2_g": 3.0,
+    "fine_absorption_m2_g": 0.4,
+    "coarse_extinction_m2_g": 0.6,
+    "humidity_gamma": 0.5,
+    "hygroscopic_scattering_fraction": 0.75,
+    "molecular_extinction_km_inv": 0.01
+  },
+  "environment": {
+    "pm25_ug_m3": 100.0,
+    "pm10_ug_m3": 180.0,
+    "relative_humidity_pct": 65.0,
+    "visibility": null,
+    "fog": null,
+    "wind_speed_m_s": 2.0,
+    "wind_direction_deg": 0.0,
+    "temperature_c": 12.0,
+    "location_label": null,
+    "timestamp": "2026-12-01T00:00:00+00:00",
+    "data_kind": "modeled",
+    "source": "Open-Meteo/CAMS air-quality and modeled weather snapshots"
+  },
+  "warnings": [
+    "Research prototype: not calibrated against matched Indian imagery.",
+    "Uniform atmosphere, broadband extinction and constant illumination assumed.",
+    "No fog liquid-water measurement supplied; PM-only estimate excludes fog droplets.",
+    "Wind and temperature retained as context; no dispersion forecasting model implemented.",
+    "PM mass alone does not determine optical properties; aerosol coefficients and humidity response are illustrative priors.",
+    "Weather and CAMS grid estimates are not local surface measurements; grid offset is not a measure of representativeness."
+  ],
+  "provider_provenance": {
+    "air_docs": "https://open-meteo.com/en/docs/air-quality-api",
+    "weather_docs": "https://open-meteo.com/en/docs",
+    "requested": {
+      "latitude": 28.6,
+      "longitude": 77.2,
+      "utc": "2026-12-01T00:00:00+00:00"
+    },
+    "grids": {
+      "air_quality": {
+        "latitude": 28.6,
+        "longitude": 77.2,
+        "offset_km": 0.0
+      },
+      "weather": {
+        "latitude": 28.6,
+        "longitude": 77.2,
+        "offset_km": 0.0
+      }
+    },
+    "data_kind": "modeled",
+    "visibility_used": false
+  }
+}

@@ -1,9 +1,9 @@
 # Somayaji — atmospheric visual simulation agent
-**HazeLens India · v0.1.0 research prototype · 2027-01-01**
+**HazeLens India · v0.2.0 research prototype · 2027-01-01**
 
 Somayaji is the independently testable backend component of HazeLens India. This
-checkpoint contains an executable deterministic scientific tool core, not a trained
-AI model, live-data pipeline, or validated photorealistic predictor.
+checkpoint contains a deterministic scientific tool core plus offline environmental
+data and calibration modules; not a trained AI model or validated photorealistic predictor.
 
 ## Run locally
 
@@ -76,3 +76,25 @@ clearer reference is needed. All processing preserves image dimensions and geome
 Collect a fixed-camera daylight timeline with time-matched visibility, meteorology
 and pollutant observations. Fit/validate optical parameters on disjoint dates
 and compare prediction with actual imagery before any website integration.
+
+## v0.2: environmental data and empirical calibration tools
+
+Parse saved Open-Meteo/CAMS air-quality and weather hourly JSON responses:
+```sh
+python -m somayaji.cli snapshot examples/synthetic_air_snapshot.json examples/synthetic_weather_snapshot.json 2026-12-01T00:00Z 28.6 77.2
+python -m somayaji.cli calibrate examples/synthetic_calibration_observations.json
+```
+These files are entirely synthetic fixtures, not Delhi observations.
+Snapshot adapter checks timezone, units, exact timestamp, missing values, reported
+grid position and physically valid PM mass. It marks provider model data as modeled,
+not observed. It does not fetch live APIs or use modeled visibility as validation.
+
+Calibration accepts ground observations with explicit timestamps, stations, source,
+fog and precipitation flags and train/holdout groups. Defaults: maximum 30 min
+time mismatch and 3 km station offset; these are provisional QC thresholds.
+Fit three nonnegative optical efficiencies, keep humidity model fixed, require
+distinct episodes/dates, enough observations and identifiable features, report
+MAE and bias against separate held-out measured visibility plus a baseline.
+Synthetic fitting proves numerical recovery only, not real-scene accuracy.
+
+See docs/environmental_intelligence.md for source strategy and constraints.

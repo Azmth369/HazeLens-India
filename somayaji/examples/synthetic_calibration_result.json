@@ -1,0 +1,36 @@
+{
+  "dataset_kind": "synthetic",
+  "fitted_profile": {
+    "fine_scattering_m2_g": 4.199999999999998,
+    "fine_absorption_m2_g": 0.8000000000000009,
+    "coarse_extinction_m2_g": 0.7000000000000013,
+    "humidity_gamma": 0.5,
+    "hygroscopic_scattering_fraction": 0.75,
+    "molecular_extinction_km_inv": 0.01
+  },
+  "train_metrics": {
+    "count": 8,
+    "extinction_mae_km_inv": 3.8163916471489756e-17,
+    "extinction_bias_km_inv": -3.8163916471489756e-17,
+    "mor_mae_km": 6.106226635438361e-16
+  },
+  "holdout_metrics": {
+    "count": 8,
+    "extinction_mae_km_inv": 4.85722573273506e-17,
+    "extinction_bias_km_inv": -4.85722573273506e-17,
+    "mor_mae_km": 3.885780586188048e-16
+  },
+  "holdout_baseline_metrics": {
+    "count": 8,
+    "extinction_mae_km_inv": 0.20108563574443183,
+    "extinction_bias_km_inv": -0.20108563574443183,
+    "mor_mae_km": 2.086346532457007
+  },
+  "rejected": [],
+  "acceptance_gate": "not assessed; scientific thresholds must be predeclared and evaluated on additional independent observations",
+  "warnings": [
+    "Synthetic results are not physical validation.",
+    "Fixed humidity curve; excluded fog, precipitation and RH>=90%.",
+    "No uncertainty intervals or image validation."
+  ]
+}

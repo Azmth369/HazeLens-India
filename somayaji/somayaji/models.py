@@ -29,7 +29,7 @@ class Environment(InputModel):
     temperature_c: float | None = None
     location_label: str | None = None
     timestamp: str | None = None
-    data_kind: Literal["hypothetical", "observed", "mixed"] = "hypothetical"
+    data_kind: Literal["hypothetical", "observed", "mixed", "modeled"] = "hypothetical"
     source: str | None = None
 
     @model_validator(mode="after")
@@ -39,7 +39,7 @@ class Environment(InputModel):
         if self.visibility is None and (self.pm25_ug_m3 is None or self.pm10_ug_m3 is None or self.relative_humidity_pct is None):
             raise ValueError("Supply visibility or PM2.5, PM10 and relative humidity.")
         if self.data_kind != "hypothetical" and not self.source:
-            raise ValueError("Observed or mixed inputs require source provenance.")
+            raise ValueError("Non-hypothetical inputs require source provenance.")
         return self
 
 class AerosolProfile(InputModel):
