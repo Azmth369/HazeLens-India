@@ -5,11 +5,11 @@ from starlette.concurrency import run_in_threadpool
 from .agent import estimate_tool, render_tool, MAX_FILE_BYTES
 from .models import EstimateRequest, RenderRequest
 
-app = FastAPI(title="Somayaji | HazeLens India", version="0.4.0")
+app = FastAPI(title="Somayaji | HazeLens India", version="0.5.0")
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "version": "0.4.0", "stage": "research_prototype"}
+    return {"status": "ok", "version": "0.5.0", "stage": "research_prototype"}
 
 @app.post("/v1/estimate")
 def estimate(request: EstimateRequest):

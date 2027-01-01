@@ -1,5 +1,5 @@
 # Somayaji — atmospheric visual simulation agent
-**HazeLens India · v0.4.0 research prototype · 2027-01-01**
+**HazeLens India · v0.5.0 research prototype · 2027-01-01**
 
 Somayaji is the independently testable backend component of HazeLens India. This
 checkpoint contains a deterministic scientific tool core plus offline environmental
@@ -128,3 +128,12 @@ python -m somayaji.cli audit-dataset examples/observed_manifest_empty.json examp
 The empty manifest is intentional: no verified Indian photo/observation pairs
 have been acquired. The intake gate checks file hashes, permission attestations,
 fixed viewpoint, station/time matches, and holdout leakage. See docs/dataset_intake.md.
+
+## v0.5: empirical calibration and residual uncertainty
+```sh
+python -m somayaji.cli evaluate-calibration examples/synthetic_uncertainty_observations.json examples/synthetic_uncertainty_plan.json
+```
+Fit, interval calibration and held-out evaluation are episode/date-disjoint.
+The synthetic fixture tests the algorithm; a finite uncertainty range needs
+enough calibration episodes. An observed-data optical gate requires explicit
+thresholds and cannot be passed using synthetic data. See docs/empirical_calibration.md.

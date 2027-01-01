@@ -1,0 +1,165 @@
+{
+  "dataset_kind": "synthetic",
+  "coefficients_m2_g": {
+    "fine_scattering": 4.1999999999999975,
+    "fine_absorption": 0.8000000000000029,
+    "coarse_extinction": 0.7000000000000007
+  },
+  "episode_counts": {
+    "fit": 4,
+    "calibration": 10,
+    "test": 2
+  },
+  "calibration_radius_km_inv": 2.7755575615628914e-17,
+  "nominal_episode_coverage": 0.9,
+  "observed_holdout_episode_coverage": 1.0,
+  "holdout_metrics": {
+    "count": 8,
+    "extinction_mae_km_inv": 6.938893903907228e-18,
+    "extinction_bias_km_inv": 6.938893903907228e-18,
+    "mor_mae_km": 4.440892098500626e-16
+  },
+  "holdout_baseline_metrics": {
+    "count": 8,
+    "extinction_mae_km_inv": 0.12210218454847038,
+    "extinction_bias_km_inv": -0.12210218454847038,
+    "mor_mae_km": 3.3378209588164163
+  },
+  "holdout_predictions": [
+    {
+      "observation_id": "14-0",
+      "prediction_km_inv": 0.24550000000000002,
+      "observed_km_inv": 0.2455,
+      "range_km_inv": [
+        0.2455,
+        0.24550000000000005
+      ],
+      "mor_range_km": [
+        12.202575452358412,
+        12.202575452358415
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "14-1",
+      "prediction_km_inv": 0.3724082505151362,
+      "observed_km_inv": 0.3724082505151362,
+      "range_km_inv": [
+        0.37240825051513615,
+        0.37240825051513626
+      ],
+      "mor_range_km": [
+        8.044215640792393,
+        8.044215640792395
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "14-2",
+      "prediction_km_inv": 0.4248135323898557,
+      "observed_km_inv": 0.4248135323898557,
+      "range_km_inv": [
+        0.42481353238985564,
+        0.42481353238985575
+      ],
+      "mor_range_km": [
+        7.051875811726206,
+        7.051875811726208
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "14-3",
+      "prediction_km_inv": 0.6291088007735932,
+      "observed_km_inv": 0.6291088007735932,
+      "range_km_inv": [
+        0.6291088007735932,
+        0.6291088007735932
+      ],
+      "mor_range_km": [
+        4.761866738901511,
+        4.761866738901511
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "15-0",
+      "prediction_km_inv": 0.24550000000000002,
+      "observed_km_inv": 0.2455,
+      "range_km_inv": [
+        0.2455,
+        0.24550000000000005
+      ],
+      "mor_range_km": [
+        12.202575452358412,
+        12.202575452358415
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "15-1",
+      "prediction_km_inv": 0.3724082505151362,
+      "observed_km_inv": 0.3724082505151362,
+      "range_km_inv": [
+        0.37240825051513615,
+        0.37240825051513626
+      ],
+      "mor_range_km": [
+        8.044215640792393,
+        8.044215640792395
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "15-2",
+      "prediction_km_inv": 0.4248135323898557,
+      "observed_km_inv": 0.4248135323898557,
+      "range_km_inv": [
+        0.42481353238985564,
+        0.42481353238985575
+      ],
+      "mor_range_km": [
+        7.051875811726206,
+        7.051875811726208
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    },
+    {
+      "observation_id": "15-3",
+      "prediction_km_inv": 0.6291088007735932,
+      "observed_km_inv": 0.6291088007735932,
+      "range_km_inv": [
+        0.6291088007735932,
+        0.6291088007735932
+      ],
+      "mor_range_km": [
+        4.761866738901511,
+        4.761866738901511
+      ],
+      "inside_fit_feature_box": true,
+      "covered": true
+    }
+  ],
+  "criteria": {
+    "extinction_mae": true,
+    "mor_mae": true,
+    "episode_coverage": true,
+    "all_test_inside_feature_box": true
+  },
+  "optical_gate_passed": false,
+  "scientific_validation_complete": false,
+  "threshold_rationale": "Synthetic example only",
+  "rejected": [],
+  "warnings": [
+    "Synthetic output can never pass the observed-data optical gate.",
+    "Episode ranges need exchangeability of future episodes; temporal or regional drift may invalidate coverage.",
+    "Optical gate does not validate photographs, depth, location-specific coefficients or production readiness."
+  ]
+}

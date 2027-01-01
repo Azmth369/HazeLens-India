@@ -12,6 +12,7 @@ from .scene import DepthCalibration, calibrate_depth
 from .depth_model import predict_depth_local
 from .image_validation import PairMetadata, compare_pair
 from .dataset import Manifest, audit
+from .uncertainty import CalibrationPlan, calibrated_evaluation
 
 def main():
     parser = argparse.ArgumentParser(description="Somayaji research-stage tools")
@@ -42,12 +43,18 @@ def main():
     ds = subs.add_parser('audit-dataset')
     ds.add_argument('manifest',type=Path)
     ds.add_argument('root',type=Path)
+    unc = subs.add_parser('evaluate-calibration')
+    unc.add_argument('observations',type=Path)
+    unc.add_argument('plan',type=Path)
     args = parser.parse_args()
     try:
         if args.command == "estimate":
             print(json.dumps(estimate_tool(EstimateRequest.model_validate_json(args.request.read_text())), indent=2))
         elif args.command == "audit-dataset":
             print(json.dumps(audit(Manifest.model_validate_json(args.manifest.read_text()),args.root),indent=2))
+        elif args.command == "evaluate-calibration":
+            rows=[Observation.model_validate(r) for r in json.loads(args.observations.read_text())]
+            print(json.dumps(calibrated_evaluation(rows,CalibrationPlan.model_validate_json(args.plan.read_text())),indent=2))
         elif args.command == "snapshot":
             print(json.dumps(from_open_meteo(json.loads(args.air.read_text()),json.loads(args.weather.read_text()),args.timestamp,args.latitude,args.longitude),indent=2))
         elif args.command == "calibrate":

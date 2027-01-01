@@ -1,0 +1,20 @@
+{
+  "calibration_episode_ids": [
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11",
+    "e12",
+    "e13"
+  ],
+  "interval_coverage": 0.9,
+  "max_holdout_extinction_mae_km_inv": 0.1,
+  "max_holdout_mor_mae_km": 1.0,
+  "min_holdout_episode_coverage": 0.8,
+  "min_holdout_episodes": 2,
+  "threshold_rationale": "Synthetic example only"
+}
