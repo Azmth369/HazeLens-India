@@ -5,6 +5,7 @@ from PIL import Image
 from pathlib import Path
 from .agent import estimate_tool, render_tool, layered_tool
 from .layered import LayeredRequest
+from .measured_optics import OpticalObservation,summarize
 from .models import EstimateRequest, RenderRequest
 from .providers import from_open_meteo
 from .observations import Observation
@@ -50,6 +51,8 @@ def main():
     lay = subs.add_parser('render-layered')
     for name in ('request','photo','depth','output','report'):
         lay.add_argument(name,type=Path)
+    optics = subs.add_parser("optical-benchmark")
+    optics.add_argument("observations",type=Path)
     args = parser.parse_args()
     try:
         if args.command == "estimate":
@@ -63,6 +66,9 @@ def main():
             im,rep=layered_tool(LayeredRequest.model_validate_json(args.request.read_text()),args.photo.read_bytes(),args.depth.read_bytes())
             args.output.write_bytes(im)
             args.report.write_text(json.dumps(rep,indent=2)+"\n")
+        elif args.command == "optical-benchmark":
+            rows=[OpticalObservation.model_validate(r) for r in json.loads(args.observations.read_text())]
+            print(json.dumps([summarize(r) for r in rows],indent=2))
         elif args.command == "snapshot":
             print(json.dumps(from_open_meteo(json.loads(args.air.read_text()),json.loads(args.weather.read_text()),args.timestamp,args.latitude,args.longitude),indent=2))
         elif args.command == "calibrate":

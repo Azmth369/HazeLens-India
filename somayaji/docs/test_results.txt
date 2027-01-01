@@ -39,6 +39,16 @@ test_ordering_with_different_sources (test_layered.Layered.test_ordering_with_di
 test_spectral_pm (test_layered.Layered.test_spectral_pm) ... ok
 test_unbounded_only_last (test_layered.Layered.test_unbounded_only_last) ... ok
 test_visibility_is_gray_no_double_count (test_layered.Layered.test_visibility_is_gray_no_double_count) ... ok
+test_background_explicit (test_measured_optics.Measured.test_background_explicit) ... ok
+test_fog_source_required (test_measured_optics.Measured.test_fog_source_required) ... ok
+test_gray (test_measured_optics.Measured.test_gray) ... ok
+test_invalid_distance (test_measured_optics.Measured.test_invalid_distance) ... ok
+test_layer_render_identical_to_gray (test_measured_optics.Measured.test_layer_render_identical_to_gray) ... ok
+test_measured_wavelength_identity (test_measured_optics.Measured.test_measured_wavelength_identity) ... ok
+test_reported_benchmark_conversion (test_measured_optics.Measured.test_reported_benchmark_conversion) ... ok
+test_spectral_requires_source (test_measured_optics.Measured.test_spectral_requires_source) ... ok
+test_tiwari_reported_mean (test_measured_optics.Measured.test_tiwari_reported_mean) ... ok
+test_unknown_wavelength_cannot_extrapolate (test_measured_optics.Measured.test_unknown_wavelength_cannot_extrapolate) ... ok
 test_exact_simulation (test_scene_validation.Comparison.test_exact_simulation) ... ok
 test_mask_excludes_changed_object (test_scene_validation.Comparison.test_mask_excludes_changed_object) ... ok
 test_reject_invalid_mask (test_scene_validation.Comparison.test_reject_invalid_mask) ... ok
@@ -93,6 +103,6 @@ test_synthetic_not_promoted (test_uncertainty.Uncertainty.test_synthetic_not_pro
 test_unknown_calibration_id (test_uncertainty.Uncertainty.test_unknown_calibration_id) ... ok
 
 ----------------------------------------------------------------------
-Ran 91 tests in 0.242s
+Ran 101 tests in 0.274s
 
 OK

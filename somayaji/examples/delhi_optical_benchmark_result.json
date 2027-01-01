@@ -1,0 +1,227 @@
+[
+  {
+    "observation": {
+      "observation_id": "soni2010_summer",
+      "location": "Delhi, India",
+      "period": "summer within Apr 2008\u2013Mar 2009 campaign",
+      "wavelength_nm": null,
+      "scattering_Mm_inv": 110.46,
+      "absorption_Mm_inv": 62.47,
+      "source_url": "https://doi.org/10.1016/j.atmosenv.2010.07.058",
+      "source_citation": "Soni et al. (2010), Atmospheric Environment 44, 4355\u20134363, abstract.",
+      "particle_scope": "PM2.5 aerosol fraction",
+      "statistic": "published_period_mean",
+      "data_kind": "observed",
+      "notes": "Seasonal means reported in published abstract. Not synchronized image or station PM records. SSA reference wavelength is 550 nm, but component measurement wavelengths are not explicitly established in the abstract; record as unknown and do not spectrally extrapolate."
+    },
+    "aerosol_extinction_km_inv": 0.17292999999999997,
+    "ratio_of_scattering_to_extinction": 0.6387555658358874,
+    "direct_aerosol_transmission": [
+      {
+        "distance_m": 100,
+        "transmission": 0.9828556657321413
+      },
+      {
+        "distance_m": 500,
+        "transmission": 0.9171676490906652
+      },
+      {
+        "distance_m": 1000,
+        "transmission": 0.8411964965384976
+      },
+      {
+        "distance_m": 2000,
+        "transmission": 0.7076115457886426
+      },
+      {
+        "distance_m": 5000,
+        "transmission": 0.42119894646315736
+      }
+    ],
+    "warnings": [
+      "Aerosol-only extinction: excludes unmeasured molecular, gas and fog contributions.",
+      "Exponential transmission from an aggregate coefficient is a hypothetical uniform path, not average recorded transmission or observed visibility.",
+      "This summary is not paired with a photograph or local PM/weather measurement; no empirical image calibration."
+    ]
+  },
+  {
+    "observation": {
+      "observation_id": "soni2010_monsoon",
+      "location": "Delhi, India",
+      "period": "monsoon within Apr 2008\u2013Mar 2009 campaign",
+      "wavelength_nm": null,
+      "scattering_Mm_inv": 95.34,
+      "absorption_Mm_inv": 50.95,
+      "source_url": "https://doi.org/10.1016/j.atmosenv.2010.07.058",
+      "source_citation": "Soni et al. (2010), Atmospheric Environment 44, 4355\u20134363, abstract.",
+      "particle_scope": "PM2.5 aerosol fraction",
+      "statistic": "published_period_mean",
+      "data_kind": "observed",
+      "notes": "Seasonal means reported in published abstract. Not synchronized image or station PM records. SSA reference wavelength is 550 nm, but component measurement wavelengths are not explicitly established in the abstract; record as unknown and do not spectrally extrapolate."
+    },
+    "aerosol_extinction_km_inv": 0.14629,
+    "ratio_of_scattering_to_extinction": 0.6517191879144166,
+    "direct_aerosol_transmission": [
+      {
+        "distance_m": 100,
+        "transmission": 0.9854774839369365
+      },
+      {
+        "distance_m": 500,
+        "transmission": 0.9294660476773954
+      },
+      {
+        "distance_m": 1000,
+        "transmission": 0.8639071337850383
+      },
+      {
+        "distance_m": 2000,
+        "transmission": 0.7463355358046799
+      },
+      {
+        "distance_m": 5000,
+        "transmission": 0.4812107284166262
+      }
+    ],
+    "warnings": [
+      "Aerosol-only extinction: excludes unmeasured molecular, gas and fog contributions.",
+      "Exponential transmission from an aggregate coefficient is a hypothetical uniform path, not average recorded transmission or observed visibility.",
+      "This summary is not paired with a photograph or local PM/weather measurement; no empirical image calibration."
+    ]
+  },
+  {
+    "observation": {
+      "observation_id": "soni2010_winter",
+      "location": "Delhi, India",
+      "period": "winter within Apr 2008\u2013Mar 2009 campaign",
+      "wavelength_nm": null,
+      "scattering_Mm_inv": 565.59,
+      "absorption_Mm_inv": 189.65,
+      "source_url": "https://doi.org/10.1016/j.atmosenv.2010.07.058",
+      "source_citation": "Soni et al. (2010), Atmospheric Environment 44, 4355\u20134363, abstract.",
+      "particle_scope": "PM2.5 aerosol fraction",
+      "statistic": "published_period_mean",
+      "data_kind": "observed",
+      "notes": "Seasonal means reported in published abstract. Not synchronized image or station PM records. SSA reference wavelength is 550 nm, but component measurement wavelengths are not explicitly established in the abstract; record as unknown and do not spectrally extrapolate."
+    },
+    "aerosol_extinction_km_inv": 0.75524,
+    "ratio_of_scattering_to_extinction": 0.748887770774853,
+    "direct_aerosol_transmission": [
+      {
+        "distance_m": 100,
+        "transmission": 0.9272574760875204
+      },
+      {
+        "distance_m": 500,
+        "transmission": 0.6854909377360328
+      },
+      {
+        "distance_m": 1000,
+        "transmission": 0.46989782571822547
+      },
+      {
+        "distance_m": 2000,
+        "transmission": 0.22080396661471582
+      },
+      {
+        "distance_m": 5000,
+        "transmission": 0.02290958264125997
+      }
+    ],
+    "warnings": [
+      "Aerosol-only extinction: excludes unmeasured molecular, gas and fog contributions.",
+      "Exponential transmission from an aggregate coefficient is a hypothetical uniform path, not average recorded transmission or observed visibility.",
+      "This summary is not paired with a photograph or local PM/weather measurement; no empirical image calibration."
+    ]
+  },
+  {
+    "observation": {
+      "observation_id": "soni2010_spring",
+      "location": "Delhi, India",
+      "period": "spring within Apr 2008\u2013Mar 2009 campaign",
+      "wavelength_nm": null,
+      "scattering_Mm_inv": 236.56,
+      "absorption_Mm_inv": 90.65,
+      "source_url": "https://doi.org/10.1016/j.atmosenv.2010.07.058",
+      "source_citation": "Soni et al. (2010), Atmospheric Environment 44, 4355\u20134363, abstract.",
+      "particle_scope": "PM2.5 aerosol fraction",
+      "statistic": "published_period_mean",
+      "data_kind": "observed",
+      "notes": "Seasonal means reported in published abstract. Not synchronized image or station PM records. SSA reference wavelength is 550 nm, but component measurement wavelengths are not explicitly established in the abstract; record as unknown and do not spectrally extrapolate."
+    },
+    "aerosol_extinction_km_inv": 0.32721,
+    "ratio_of_scattering_to_extinction": 0.722960789706916,
+    "direct_aerosol_transmission": [
+      {
+        "distance_m": 100,
+        "transmission": 0.9678085405077442
+      },
+      {
+        "distance_m": 500,
+        "transmission": 0.8490773412000553
+      },
+      {
+        "distance_m": 1000,
+        "transmission": 0.7209323313393551
+      },
+      {
+        "distance_m": 2000,
+        "transmission": 0.5197434263703976
+      },
+      {
+        "distance_m": 5000,
+        "transmission": 0.1947477787392093
+      }
+    ],
+    "warnings": [
+      "Aerosol-only extinction: excludes unmeasured molecular, gas and fog contributions.",
+      "Exponential transmission from an aggregate coefficient is a hypothetical uniform path, not average recorded transmission or observed visibility.",
+      "This summary is not paired with a photograph or local PM/weather measurement; no empirical image calibration."
+    ]
+  },
+  {
+    "observation": {
+      "observation_id": "tiwari2015_campaign_mean",
+      "location": "Delhi, India",
+      "period": "Dec 2011\u2013Mar 2012",
+      "wavelength_nm": 500.0,
+      "scattering_Mm_inv": 1027.36,
+      "absorption_Mm_inv": 85.95,
+      "source_url": "https://www.ccacoalition.org/resources/aerosol-optical-properties-and-their-relationship-meteorological-parameters-during",
+      "source_citation": "Tiwari et al. (2015), Atmospheric Research 153, 465\u2013479; abstract as reproduced by Climate & Clean Air Coalition, DOI 10.1016/j.atmosres.2014.10.003.",
+      "particle_scope": "Reported aerosol scattering and absorption, instrument size cutoff to verify from full paper",
+      "statistic": "published_period_mean",
+      "data_kind": "observed",
+      "notes": "Campaign mean at 500 nm as summarized by CCAC. Not matched to a photograph. Distinct campaign and particle scope: do not pool with Soni PM2.5 seasonal means."
+    },
+    "aerosol_extinction_km_inv": 1.1133099999999998,
+    "ratio_of_scattering_to_extinction": 0.9227977831870728,
+    "direct_aerosol_transmission": [
+      {
+        "distance_m": 100,
+        "transmission": 0.894642573222919
+      },
+      {
+        "distance_m": 500,
+        "transmission": 0.5731229573697532
+      },
+      {
+        "distance_m": 1000,
+        "transmission": 0.32846992426425187
+      },
+      {
+        "distance_m": 2000,
+        "transmission": 0.10789249114616335
+      },
+      {
+        "distance_m": 5000,
+        "transmission": 0.0038236492933073555
+      }
+    ],
+    "warnings": [
+      "Aerosol-only extinction: excludes unmeasured molecular, gas and fog contributions.",
+      "Exponential transmission from an aggregate coefficient is a hypothetical uniform path, not average recorded transmission or observed visibility.",
+      "This summary is not paired with a photograph or local PM/weather measurement; no empirical image calibration."
+    ]
+  }
+]

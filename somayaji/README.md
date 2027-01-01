@@ -1,5 +1,5 @@
 # Somayaji — atmospheric visual simulation agent
-**HazeLens India · v0.6.0 research prototype · 2027-01-01**
+**HazeLens India · v0.7.0 research prototype · 2027-01-01**
 
 Somayaji is the independently testable backend component of HazeLens India. This
 checkpoint contains a deterministic scientific tool core plus offline environmental
@@ -149,3 +149,14 @@ automatic depth or real weather inference. POST /v1/render-layered is available
 on the local research API. See docs/layered_rendering.md and release test files.
 No matched Indian dataset or empirical calibration exists yet; v0.4 and v0.5
 implement intake/evaluation tools, not acquired reference observations.
+
+## v0.7: published observational optical benchmark
+```sh
+python -m somayaji.cli optical-benchmark examples/delhi_published_optical_means.json
+```
+Includes five reported Delhi aerosol optical means with citations. Supports a
+direct optical layer in the existing layered renderer rather than always
+estimating from PM. Use known wavelength and separate sourced exponents for
+spectral extrapolation, or explicitly use gray approximation from reported
+coefficients. These are aggregate studies, not matched photo validation or
+calibrated Indian PM-to-optics coefficients. See docs/observed_optics_and_data_sources.md.

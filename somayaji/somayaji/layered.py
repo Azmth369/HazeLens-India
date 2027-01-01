@@ -4,6 +4,7 @@ from pydantic import Field, model_validator
 from .models import InputModel, Environment, AerosolProfile, Positive, UnitInterval
 from .physics import estimate
 from .render import srgb_to_linear,linear_to_srgb
+from .measured_optics import MeasuredOptics,spectral_beta,summarize
 
 class Layer(InputModel):
     name: str = Field(min_length=1)
@@ -15,8 +16,15 @@ class Layer(InputModel):
     effective_airlight_srgb: tuple[UnitInterval,UnitInterval,UnitInterval]
     airlight_source: str = Field(min_length=1)
 
+class ObservedOpticalLayer(InputModel):
+    name: str = Field(min_length=1)
+    end_distance_m: Positive | None = None
+    measured_optics: MeasuredOptics
+    effective_airlight_srgb: tuple[UnitInterval,UnitInterval,UnitInterval]
+    airlight_source: str = Field(min_length=1)
+
 class LayeredRequest(InputModel):
-    layers: list[Layer] = Field(min_length=1,max_length=16)
+    layers: list[Layer | ObservedOpticalLayer] = Field(min_length=1,max_length=16)
     reference_clear_attested: bool
     reference_source: str = Field(min_length=1)
     depth_source: str = Field(min_length=1)
@@ -33,6 +41,10 @@ class LayeredRequest(InputModel):
 WAVELENGTHS=np.array([650.0,550.0,450.0])
 
 def layer_beta(layer):
+    if isinstance(layer,ObservedOpticalLayer):
+        m=layer.measured_optics
+        info=summarize(m.observation)
+        return spectral_beta(m,WAVELENGTHS),"direct_optical_"+m.spectral_mode,info
     result=estimate(layer.environment,layer.profile)
     if layer.environment.visibility is not None:
         # Visibility constrains total extinction, not composition. Conservative gray approximation.
@@ -60,10 +72,15 @@ def render_layered(rgb, depth_m, request: LayeredRequest):
         stop=max(start,stop)
         beta,mode,info=layer_beta(layer)
         bounds.append((start,stop,beta,srgb_to_linear(np.array(layer.effective_airlight_srgb))))
-        layer_reports.append({"name":layer.name,"start_m":start,"end_m":layer.end_distance_m,"mode":mode,
-                              "extinction_rgb_km_inv":beta.tolist(),"environment":info["environment"],
-                              "airlight_srgb":layer.effective_airlight_srgb,"airlight_source":layer.airlight_source,
-                              "exponent_source":layer.exponent_source,"aerosol_angstrom_exponent":layer.aerosol_angstrom_exponent,"warnings":info["warnings"]})
+        item={"name":layer.name,"start_m":start,"end_m":layer.end_distance_m,"mode":mode,
+              "extinction_rgb_km_inv":beta.tolist(),"airlight_srgb":layer.effective_airlight_srgb,
+              "airlight_source":layer.airlight_source,"warnings":info["warnings"]}
+        if isinstance(layer,ObservedOpticalLayer):
+            item["measured_optics"]=layer.measured_optics.model_dump()
+            item["optical_summary"]=info
+        else:
+            item.update(environment=info["environment"],exponent_source=layer.exponent_source,aerosol_angstrom_exponent=layer.aerosol_angstrom_exponent)
+        layer_reports.append(item)
         start=stop
     out=np.empty_like(rgb);sum_t=np.zeros(3)
     for y in range(0,rgb.shape[0],128):
@@ -78,7 +95,7 @@ def render_layered(rgb, depth_m, request: LayeredRequest):
             total_tau+=tau
         out[y:y+128]=np.rint(linear_to_srgb(light)*255).astype(np.uint8)
         sum_t+=np.exp(-total_tau).sum(axis=(0,1))
-    report={"model_version":"0.6.0","mode":"layered_spectral_approximation","rgb_nominal_wavelengths_nm":WAVELENGTHS.tolist(),
+    report={"model_version":"0.7.0","mode":"layered_spectral_approximation","rgb_nominal_wavelengths_nm":WAVELENGTHS.tolist(),
             "mean_direct_transmission_rgb":(sum_t/d.size).tolist(),"layers":layer_reports,
             "reference_source":request.reference_source,"depth_source":request.depth_source,
             "warnings":["Approximate clear-reference radiance; reference haze is not removed.",

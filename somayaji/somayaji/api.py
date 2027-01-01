@@ -6,11 +6,11 @@ from .agent import estimate_tool, render_tool, layered_tool, MAX_FILE_BYTES
 from .layered import LayeredRequest
 from .models import EstimateRequest, RenderRequest
 
-app = FastAPI(title="Somayaji | HazeLens India", version="0.6.0")
+app = FastAPI(title="Somayaji | HazeLens India", version="0.7.0")
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "version": "0.6.0", "stage": "research_prototype"}
+    return {"status": "ok", "version": "0.7.0", "stage": "research_prototype"}
 
 @app.post("/v1/estimate")
 def estimate(request: EstimateRequest):
