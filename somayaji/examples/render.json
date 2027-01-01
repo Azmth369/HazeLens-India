@@ -1,0 +1,10 @@
+{
+  "environment": {
+    "data_kind": "hypothetical",
+    "visibility": {"km": 2, "convention": "mor_5_percent", "source": "Illustrative scenario value, not a measured observation"}
+  },
+  "baseline_extinction_km_inv": 0.1,
+  "baseline_source": "Example only; replace with the calibrated reference extinction.",
+  "depth_source": "Example only; provide aligned metric depth from a calibrated scene.",
+  "airlight_srgb": [0.82, 0.82, 0.80]
+}

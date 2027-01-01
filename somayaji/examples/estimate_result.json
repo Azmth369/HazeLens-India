@@ -1,0 +1,48 @@
+{
+  "model_version": "0.1.0",
+  "mode": "uncalibrated_pm_proxy",
+  "extinction_km_inv": 0.6843912277278846,
+  "meteorological_optical_range_km": 4.377221904932277,
+  "contrast_2_percent_range_km": 5.716062460963592,
+  "pm_proxy_terms_km_inv": {
+    "molecular": 0.01,
+    "fine_scattering": 0.5543912277278846,
+    "fine_absorption": 0.06,
+    "coarse_extinction": 0.06,
+    "fog_extinction": 0.0
+  },
+  "sensitivity": {
+    "extinction_km_inv_low": 0.3471956138639423,
+    "extinction_km_inv_high": 1.3587824554557693,
+    "description": "Illustrative 0.5x\u20132x particulate-extinction sensitivity, not a confidence interval."
+  },
+  "profile": {
+    "fine_scattering_m2_g": 3.0,
+    "fine_absorption_m2_g": 0.4,
+    "coarse_extinction_m2_g": 0.6,
+    "humidity_gamma": 0.5,
+    "hygroscopic_scattering_fraction": 0.75,
+    "molecular_extinction_km_inv": 0.01
+  },
+  "environment": {
+    "pm25_ug_m3": 150.0,
+    "pm10_ug_m3": 250.0,
+    "relative_humidity_pct": 65.0,
+    "visibility": null,
+    "fog": null,
+    "wind_speed_m_s": 2.0,
+    "wind_direction_deg": null,
+    "temperature_c": 15.0,
+    "location_label": "Hypothetical North Indian city",
+    "timestamp": null,
+    "data_kind": "hypothetical",
+    "source": null
+  },
+  "warnings": [
+    "Research prototype: not calibrated against matched Indian imagery.",
+    "Uniform atmosphere, broadband extinction and constant illumination assumed.",
+    "No fog liquid-water measurement supplied; PM-only estimate excludes fog droplets.",
+    "Wind and temperature retained as context; no dispersion forecasting model implemented.",
+    "PM mass alone does not determine optical properties; aerosol coefficients and humidity response are illustrative priors."
+  ]
+}

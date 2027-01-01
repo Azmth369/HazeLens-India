@@ -1,0 +1,11 @@
+{
+  "environment": {
+    "location_label": "Hypothetical North Indian city",
+    "data_kind": "hypothetical",
+    "pm25_ug_m3": 150,
+    "pm10_ug_m3": 250,
+    "relative_humidity_pct": 65,
+    "wind_speed_m_s": 2,
+    "temperature_c": 15
+  }
+}
